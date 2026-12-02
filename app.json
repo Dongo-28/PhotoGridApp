@@ -24,19 +24,30 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
       [
-        "expo-splash-screen",
+        "expo-camera",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "cameraPermission": "Permitir que a PhotoGridApp aceda à câmara para tirar fotos.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Permitir que a PhotoGridApp aceda às suas fotos.",
+          "savePhotosPermission": "Permitir que a PhotoGridApp guarde fotos na sua galeria.",
+          "granularPermissions": ["photo"]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permitir que a PhotoGridApp aceda às suas fotos para as importar.",
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ]
-    ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+    ]
   }
 }
