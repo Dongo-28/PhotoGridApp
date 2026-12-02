@@ -1,56 +1,186 @@
-# Welcome to your Expo app 👋
+# 📸 PhotoGridApp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Uma aplicação de câmara e galeria de fotografias desenvolvida em **React Native** com **Expo (SDK 58)**, projetada para funcionar diretamente através do **Expo Go**.
 
-## Get started
+A aplicação permite capturar, importar, visualizar e gerir fotografias, mantendo os ficheiros guardados localmente no dispositivo.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Funcionalidades
 
-2. Start the app
+### 🔐 Gestão de Permissões
+- Solicitação de acesso à câmara e à galeria no arranque da aplicação.
+- Interface amigável para situações em que o utilizador não concede as permissões.
 
-   ```bash
-   npx expo start
-   ```
+### 📷 Câmara Integrada
+- Ecrã de câmara em ecrã inteiro.
+- Controlo de zoom entre **1.0x e 5.0x**.
+- Alternância entre a câmara frontal e traseira.
+- Captura de fotografias diretamente na aplicação.
 
-In the output, you'll find options to open the app in a
+### 🖼️ Galeria de Fotografias
+- Visualização de fotografias numa grelha de **3 colunas**.
+- Importação de múltiplas fotografias a partir da galeria do telemóvel.
+- Gestão das fotografias armazenadas.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 🗑️ Remoção de Fotografias
+- Botão de remoção ("X") em cada fotografia.
+- Confirmação antes de apagar uma fotografia.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 💾 Persistência Local
+- Armazenamento das fotografias na pasta privada da aplicação, através do `expo-file-system`.
+- Manutenção da lista de fotografias entre sessões, através do `AsyncStorage`.
 
-## Get a fresh project
+> **Nota:** Devido a uma limitação do Expo Go no Android, as fotografias não são guardadas diretamente no rolo da câmara nativo do telemóvel. São armazenadas na pasta privada da aplicação.
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
+## 🛠️ Tecnologias Utilizadas
+
+| Tecnologia | Descrição |
+|---|---|
+| React Native | Desenvolvimento da aplicação móvel |
+| Expo SDK 58 | Plataforma de desenvolvimento |
+| React Navigation | Navegação entre ecrãs (Native Stack) |
+| Expo Camera | Acesso e controlo da câmara |
+| Expo Image Picker | Seleção e importação de fotografias |
+| Expo File System | Armazenamento local de ficheiros |
+| AsyncStorage | Persistência de dados |
+| React Native Community Slider | Controlo do zoom |
+
+### 🔗 Documentação Oficial
+- [React Native](https://reactnative.dev/)
+- [Expo SDK](https://expo.dev/)
+- [React Navigation](https://reactnavigation.org/)
+- [Expo Camera](https://docs.expo.dev/versions/latest/sdk/camera/)
+- [Expo Image Picker](https://docs.expo.dev/versions/latest/sdk/imagepicker/)
+- [Expo File System](https://docs.expo.dev/versions/latest/sdk/filesystem/)
+- [Async Storage](https://react-native-async-storage.github.io/async-storage/)
+- [React Native Community Slider](https://github.com/callstack/react-native-slider)
+
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+PhotoGridApp/
+│
+├── src/
+│   ├── components/          # Componentes reutilizáveis
+│   │
+│   ├── constants/           # Constantes e configurações
+│   │   └── theme.js         # Cores, espaçamentos e temas
+│   │
+│   ├── context/             # Gestão do estado global
+│   │   └── PhotosContext.js # Contexto das fotografias
+│   │
+│   ├── hooks/               # Hooks personalizados
+│   │
+│   └── screens/             # Ecrãs da aplicação
+│       ├── CameraScreen.js
+│       ├── HomeScreen.js
+│       └── PermissionsScreen.js
+│
+├── App.js                   # Entrada principal e navegação
+├── app.json                 # Configuração do Expo
+├── package.json             # Dependências do projeto
+└── README.md                # Documentação do projeto
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## 🚀 Como Executar o Projeto
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 💻 Pré-requisitos
 
-## Learn more
+Antes de começar, certifica-te de que tens:
 
-To learn more about developing your project with Expo, look at the following resources:
+1. **Node.js** instalado (recomenda-se a versão LTS compatível com o Expo SDK utilizado).
+2. **Expo Go** instalado no telemóvel (Android ou iOS).
+3. Computador e telemóvel ligados à mesma rede Wi-Fi.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 📥 1. Clonar o Repositório
 
-## Join the community
+```bash
+git clone https://github.com/Dongo-28/PhotoGridApp
+```
 
-Join our community of developers creating universal apps.
+Entrar na pasta do projeto:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+cd PhotoGridApp
+```
+
+### 📦 2. Instalar as Dependências
+
+```bash
+npm install
+```
+
+### ▶️ 3. Iniciar a Aplicação
+
+```bash
+npx expo start
+```
+
+### 📱 4. Abrir no Telemóvel
+
+Depois de iniciar o servidor, será apresentado um QR Code no terminal.
+
+- **Android:** Abrir o Expo Go e selecionar a opção "Scan QR Code".
+- **iOS:** Abrir a aplicação Câmara do telemóvel e apontar para o QR Code.
+
+A aplicação será carregada diretamente no dispositivo.
+
+---
+
+## ⚠️ Resolução de Problemas Comuns
+
+### 🔄 Erros de Metro ou Cache Antiga
+
+Se a aplicação não atualizar corretamente ou apresentar erros inesperados, interrompe o servidor com `Ctrl + C` e executa:
+
+```bash
+npx expo start -c
+```
+
+Este comando limpa a cache do Metro Bundler.
+
+### 📷 O QR Code Não Funciona
+
+Verifica se o computador e o telemóvel estão ligados à mesma rede Wi-Fi.
+
+Se a rede tiver isolamento de dispositivos (comum em redes escolares e empresariais), experimenta iniciar a aplicação através de um túnel:
+
+```bash
+npx expo start --tunnel
+```
+
+---
+
+## 🏗️ Desenvolvimento do Projeto
+
+Este projeto foi desenvolvido no âmbito da disciplina de **Programação para Dispositivos Móveis**, como projeto de avaliação.
+
+Durante o desenvolvimento, foram implementadas e resolvidas várias questões técnicas:
+
+- Gestão de permissões de acesso à câmara e à galeria.
+- Reestruturação da navegação, substituindo o Expo Router por uma configuração baseada em `App.js`.
+- Contorno de limitações relacionadas com o `expo-media-library` no Expo Go, através da utilização do `expo-file-system`.
+- Implementação de estado global com React Context.
+- Persistência de dados com AsyncStorage.
+- Gestão e armazenamento local das fotografias.
+
+---
+
+## 🏁 Conclusão
+
+O **PhotoGridApp** reúne funcionalidades essenciais de uma aplicação móvel de fotografia, permitindo capturar, importar, visualizar e gerir fotografias de forma simples.
+
+O desenvolvimento permitiu consolidar conhecimentos em React Native, Expo, navegação, gestão de permissões, armazenamento local e persistência de dados.
+
+A estrutura implementada constitui uma base sólida para futuras melhorias, como a introdução de animações, personalização visual, novas funcionalidades de edição e otimização da experiência do utilizador.
+
+---
+
+**Desenvolvido em React Native e Expo.** 🚀
