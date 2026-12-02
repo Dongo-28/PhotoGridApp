@@ -1,11 +1,12 @@
+// src/constants/theme.js
 export const COLORS = {
-  background: '#0E0E10',
-  surface: '#1C1C1E',
-  primary: '#3B82F6',
-  danger: '#EF4444',
-  text: '#FFFFFF',
-  textMuted: '#9CA3AF',
-  border: '#2A2A2E',
+  background: '#121212',   // Fundo principal escuro (estilo Spotify/Netflix)
+  surface: '#1E1E1E',      // Cor de cartões e botões secundários
+  primary: '#007AFF',      // Azul vibrante (estilo iOS)
+  danger: '#FF3B30',       // Vermelho para apagar
+  text: '#FFFFFF',         // Texto principal
+  textMuted: '#8E8E93',    // Texto secundário
+  border: '#2C2C2E',       // Linhas divisórias
 };
 
 export const SPACING = {

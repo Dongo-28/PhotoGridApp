@@ -1,57 +1,53 @@
+// src/screens/PermissionsScreen.js
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Linking } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Linking, SafeAreaView } from 'react-native';
 import { useCameraPermissions } from 'expo-camera';
-import { usePermissions as useMediaLibraryPermissions } from 'expo-media-library';
+import * as ImagePicker from 'expo-image-picker';
 import { COLORS, SPACING, RADIUS } from '../constants/theme';
 
-// Recebe a função 'onPermissionsGranted' do App.js
 export default function PermissionsScreen({ onPermissionsGranted }) {
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
-  const [mediaPermission, requestMediaPermission] = useMediaLibraryPermissions();
+  const [mediaPermission, requestMediaPermission] = ImagePicker.useMediaLibraryPermissions();
 
-  // Função que pede ambas as permissões
   const handleRequestPermissions = async () => {
     await requestCameraPermission();
     await requestMediaPermission();
   };
 
-  // Se o utilizador negou permanentemente (canAskAgain = false), temos de o mandar para as settings
   const isPermanentlyDenied = 
     (cameraPermission && !cameraPermission.granted && !cameraPermission.canAskAgain) ||
     (mediaPermission && !mediaPermission.granted && !mediaPermission.canAskAgain);
 
-  // Verifica se já temos ambas as permissões
   if (cameraPermission?.granted && mediaPermission?.granted) {
     onPermissionsGranted();
-    return null; // Não renderiza nada enquanto o App.js muda de ecrã
+    return null;
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.icon}>📸</Text>
-      <Text style={styles.title}>Permissões Necessárias</Text>
-      <Text style={styles.subtitle}>
-        Para tirar e guardar fotos, a PhotoGridApp precisa de aceder à sua câmara e à sua galeria de fotos.
-      </Text>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <Text style={styles.icon}>📸</Text>
+        <Text style={styles.title}>Bem-vindo à Galeria</Text>
+        <Text style={styles.subtitle}>
+          Para poderes tirar e guardar as tuas fotos, precisamos de acesso à câmara e à galeria do teu telemóvel.
+        </Text>
 
-      {isPermanentlyDenied ? (
-        <View style={styles.deniedContainer}>
-          <Text style={styles.deniedText}>
-            As permissões foram negadas. Por favor, ative-as nas configurações do seu telemóvel.
-          </Text>
-          <TouchableOpacity 
-            style={styles.button} 
-            onPress={() => Linking.openSettings()}
-          >
-            <Text style={styles.buttonText}>Abrir Configurações</Text>
+        {isPermanentlyDenied ? (
+          <View style={styles.deniedContainer}>
+            <Text style={styles.deniedText}>
+              Acesso negado. Por favor, ativa as permissões nas configurações do teu telemóvel.
+            </Text>
+            <TouchableOpacity style={styles.button} onPress={() => Linking.openSettings()}>
+              <Text style={styles.buttonText}>Abrir Configurações</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <TouchableOpacity style={styles.button} onPress={handleRequestPermissions}>
+            <Text style={styles.buttonText}>Continuar</Text>
           </TouchableOpacity>
-        </View>
-      ) : (
-        <TouchableOpacity style={styles.button} onPress={handleRequestPermissions}>
-          <Text style={styles.buttonText}>Conceder Permissões</Text>
-        </TouchableOpacity>
-      )}
-    </View>
+        )}
+      </View>
+    </SafeAreaView>
   );
 }
 
@@ -59,19 +55,22 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
-    alignItems: 'center',
+  },
+  content: {
+    flex: 1,
     justifyContent: 'center',
+    alignItems: 'center',
     padding: SPACING.xl,
   },
   icon: {
-    fontSize: 64,
-    marginBottom: SPACING.md,
+    fontSize: 72,
+    marginBottom: SPACING.lg,
   },
   title: {
     color: COLORS.text,
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: 'bold',
-    marginBottom: SPACING.sm,
+    marginBottom: SPACING.md,
     textAlign: 'center',
   },
   subtitle: {
@@ -83,15 +82,15 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: COLORS.primary,
-    paddingVertical: SPACING.md,
+    paddingVertical: 16,
     paddingHorizontal: SPACING.xl,
-    borderRadius: RADIUS.pill,
+    borderRadius: RADIUS.lg,
     width: '100%',
     alignItems: 'center',
   },
   buttonText: {
     color: COLORS.text,
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
   },
   deniedContainer: {
@@ -102,5 +101,6 @@ const styles = StyleSheet.create({
     color: COLORS.danger,
     textAlign: 'center',
     marginBottom: SPACING.md,
-  }
+    fontSize: 15,
+  },
 });

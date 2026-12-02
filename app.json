@@ -37,7 +37,8 @@
         {
           "photosPermission": "Permitir que a PhotoGridApp aceda às suas fotos.",
           "savePhotosPermission": "Permitir que a PhotoGridApp guarde fotos na sua galeria.",
-          "granularPermissions": ["photo"]
+          "granularPermissions": ["photo", "video"],
+          "audioPermission": false
         }
       ],
       [
