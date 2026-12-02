@@ -1,4 +1,3 @@
-// src/screens/CameraScreen.js
 import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ActivityIndicator, Alert, StatusBar } from 'react-native';
 import { CameraView } from 'expo-camera';
@@ -105,7 +104,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.xl, // Desce os botões para longe da barra de estado
+    paddingTop: SPACING.xl,
   },
   iconButton: {
     width: 48,
@@ -126,7 +125,7 @@ const styles = StyleSheet.create({
   bottomBar: {
     padding: SPACING.lg,
     backgroundColor: 'rgba(0,0,0,0.4)',
-    paddingBottom: 50, // Sobe um pouco os controlos
+    paddingBottom: 50,
   },
   sliderContainer: {
     flexDirection: 'row',

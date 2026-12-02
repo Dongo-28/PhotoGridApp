@@ -1,4 +1,3 @@
-// src/screens/HomeScreen.js
 import React from 'react';
 import { 
   View, 
@@ -134,7 +133,7 @@ const styles = StyleSheet.create({
   },
   listContent: {
     padding: 3,
-    paddingBottom: 120, // Espaço para a barra inferior
+    paddingBottom: 120,
   },
   image: {
     flex: 1,
@@ -191,8 +190,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: SPACING.lg,
-    paddingBottom: 40, // Para iPhone com notch
-    backgroundColor: COLORS.background, // Para não sobrepor as fotos
+    paddingBottom: 40,
+    backgroundColor: COLORS.background,
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
     gap: 12,

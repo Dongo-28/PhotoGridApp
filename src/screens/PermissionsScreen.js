@@ -1,4 +1,3 @@
-// src/screens/PermissionsScreen.js
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Linking, SafeAreaView } from 'react-native';
 import { useCameraPermissions } from 'expo-camera';
